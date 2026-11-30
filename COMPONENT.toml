@@ -1,16 +1,9 @@
 [component]
-name = "SigmaOS-accessibility-manager"
-tier = 2
-stability = "beta"
-language = "shell"
-description = "SigmaOS integration for Accessibility settings: package management, config deployment, and CLI helpers."
-upstream = []
-
-[contract]
-provides = ["app-manager:accessibility-manager"]
-depends_on = []
-
-[maturity]
-status = "Implemented"
-test_evidence = "test.sh: syntax + metadata + isolated-HOME lifecycle checks"
-next_mestone = "Per-app config polish"
+name = "accessibility-manager"
+description = "Desktop accessibility features"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "desktop"
+provides = ["screen-reader", "magnifier", "high-contrast", "tts", "keyboard-nav", "voice-control", "braille"]
+depends = []
+entrypoint = "sigmaos-accessibility-manager"
