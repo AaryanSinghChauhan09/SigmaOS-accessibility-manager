@@ -70,11 +70,16 @@ impl AccessibilityManager {
             }
             let content = fs::read_to_string(&state_path)?;
             if let Ok(p) = serde_json::from_str::<Persist>(&content) {
-                for f in p.features { features.insert(f.id.clone(), f); }
+                for f in p.features {
+                    features.insert(f.id.clone(), f);
+                }
             }
         }
 
-        Ok(Self { features, state_path })
+        Ok(Self {
+            features,
+            state_path,
+        })
     }
 
     pub fn save(&self) -> Result<(), AccessibilityError> {
@@ -82,8 +87,12 @@ impl AccessibilityManager {
         struct Persist<'a> {
             features: Vec<&'a Feature>,
         }
-        if let Some(parent) = self.state_path.parent() { fs::create_dir_all(parent)?; }
-        let p = Persist { features: self.features.values().collect() };
+        if let Some(parent) = self.state_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let p = Persist {
+            features: self.features.values().collect(),
+        };
         fs::write(&self.state_path, serde_json::to_string_pretty(&p)?)?;
         Ok(())
     }
@@ -93,24 +102,40 @@ impl AccessibilityManager {
     }
 
     pub fn remove_feature(&mut self, id: &str) -> Result<(), AccessibilityError> {
-        self.features.remove(id).ok_or_else(|| AccessibilityError::FeatureNotFound(id.to_string()))?;
+        self.features
+            .remove(id)
+            .ok_or_else(|| AccessibilityError::FeatureNotFound(id.to_string()))?;
         Ok(())
     }
 
     pub fn enable_feature(&mut self, id: &str) -> Result<(), AccessibilityError> {
-        let feature = self.features.get_mut(id).ok_or_else(|| AccessibilityError::FeatureNotFound(id.to_string()))?;
+        let feature = self
+            .features
+            .get_mut(id)
+            .ok_or_else(|| AccessibilityError::FeatureNotFound(id.to_string()))?;
         feature.enabled = true;
         Ok(())
     }
 
     pub fn disable_feature(&mut self, id: &str) -> Result<(), AccessibilityError> {
-        let feature = self.features.get_mut(id).ok_or_else(|| AccessibilityError::FeatureNotFound(id.to_string()))?;
+        let feature = self
+            .features
+            .get_mut(id)
+            .ok_or_else(|| AccessibilityError::FeatureNotFound(id.to_string()))?;
         feature.enabled = false;
         Ok(())
     }
 
-    pub fn set_config(&mut self, id: &str, key: String, value: String) -> Result<(), AccessibilityError> {
-        let feature = self.features.get_mut(id).ok_or_else(|| AccessibilityError::FeatureNotFound(id.to_string()))?;
+    pub fn set_config(
+        &mut self,
+        id: &str,
+        key: String,
+        value: String,
+    ) -> Result<(), AccessibilityError> {
+        let feature = self
+            .features
+            .get_mut(id)
+            .ok_or_else(|| AccessibilityError::FeatureNotFound(id.to_string()))?;
         feature.config.insert(key, value);
         Ok(())
     }
@@ -190,8 +215,12 @@ mod tests {
             enabled: false,
             config: HashMap::new(),
         });
-        mgr.set_config("magnifier", "zoom".to_string(), "2.0".to_string()).unwrap();
-        assert_eq!(mgr.get_feature("magnifier").unwrap().config.get("zoom"), Some(&"2.0".to_string()));
+        mgr.set_config("magnifier", "zoom".to_string(), "2.0".to_string())
+            .unwrap();
+        assert_eq!(
+            mgr.get_feature("magnifier").unwrap().config.get("zoom"),
+            Some(&"2.0".to_string())
+        );
     }
 
     #[test]

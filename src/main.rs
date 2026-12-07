@@ -34,7 +34,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args[1].as_str() {
         "add" => {
-            if args.len() < 5 { eprintln!("Usage: {} add <id> <name> <kind>", args[0]); process::exit(1); }
+            if args.len() < 5 {
+                eprintln!("Usage: {} add <id> <name> <kind>", args[0]);
+                process::exit(1);
+            }
             let feature = Feature {
                 id: args[2].clone(),
                 kind: parse_kind(&args[4]),
@@ -48,30 +51,45 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Feature added");
         }
         "remove" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove <id>", args[0]);
+                process::exit(1);
+            }
             mgr.remove_feature(&args[2])?;
             mgr.save()?;
             println!("Feature removed");
         }
         "enable" => {
-            if args.len() < 3 { eprintln!("Usage: {} enable <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} enable <id>", args[0]);
+                process::exit(1);
+            }
             mgr.enable_feature(&args[2])?;
             mgr.save()?;
             println!("Feature enabled");
         }
         "disable" => {
-            if args.len() < 3 { eprintln!("Usage: {} disable <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} disable <id>", args[0]);
+                process::exit(1);
+            }
             mgr.disable_feature(&args[2])?;
             mgr.save()?;
             println!("Feature disabled");
         }
         "list" => {
             for f in mgr.features.values() {
-                println!("{} {} - {:?} - enabled: {}", f.id, f.name, f.kind, f.enabled);
+                println!(
+                    "{} {} - {:?} - enabled: {}",
+                    f.id, f.name, f.kind, f.enabled
+                );
             }
         }
         "set-config" => {
-            if args.len() < 5 { eprintln!("Usage: {} set-config <id> <key> <value>", args[0]); process::exit(1); }
+            if args.len() < 5 {
+                eprintln!("Usage: {} set-config <id> <key> <value>", args[0]);
+                process::exit(1);
+            }
             mgr.set_config(&args[2], args[3].clone(), args[4].clone())?;
             mgr.save()?;
             println!("Config set");
