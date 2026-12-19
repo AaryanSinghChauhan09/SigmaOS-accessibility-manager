@@ -1,6 +1,6 @@
 ---
 name: sigmaos-accessibility-manager-maintenance
-description: Maintain SigmaOS-accessibility-manager (system): Desktop accessibility features
+description: "Maintain SigmaOS-accessibility-manager (system): Desktop accessibility features"
 ---
 
 # SigmaOS-accessibility-manager Maintenance & Parity Skill
