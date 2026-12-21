@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-accessibility-manager
 - **Description:** Desktop accessibility features
-- **Implementation:** Rust crate — 2 source file(s), ~346 LOC
+- **Implementation:** Rust — 2 source file(s), ~346 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: fix broken See-Also links to nonexistent repos (2026-12-21)
