@@ -23,6 +23,4 @@ sigmaos-accessibility-manager path
 
 ## See Also
 
-- [SigmaOS-screen-reader](https://github.com/AaryanSinghChauhan09/SigmaOS-screen-reader)
-- [SigmaOS-voice-control](https://github.com/AaryanSinghChauhan09/SigmaOS-voice-control)
-- [SigmaOS-braille](https://github.com/AaryanSinghChauhan09/SigmaOS-braille)
+- [SigmaOS-desktop-accessibility](https://github.com/AaryanSinghChauhan09/SigmaOS-desktop-accessibility) — desktop a11y integration
