@@ -7,3 +7,6 @@ category = "desktop"
 provides = ["screen-reader", "magnifier", "high-contrast", "tts", "keyboard-nav", "voice-control", "braille"]
 depends = []
 entrypoint = "sigmaos-accessibility-manager"
+
+[maturity]
+status = "implemented"
