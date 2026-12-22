@@ -6,7 +6,7 @@ Desktop accessibility features
 
 SigmaOS-accessibility-manager is a SigmaOS component. **Category:** desktop
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-accessibility-manager`
 
 **Depends on:** (none)
 
