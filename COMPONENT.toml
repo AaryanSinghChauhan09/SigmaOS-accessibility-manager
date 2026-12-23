@@ -1,5 +1,5 @@
 [component]
-name = "accessibility-manager"
+name = "SigmaOS-accessibility-manager"
 description = "Desktop accessibility features"
 version = "0.1.0"
 license = "GPL-3.0-or-later"
