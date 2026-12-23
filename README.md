@@ -21,6 +21,13 @@ sigmaos-accessibility-manager set-config <id> <key> <value>
 sigmaos-accessibility-manager path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-desktop-accessibility](https://github.com/AaryanSinghChauhan09/SigmaOS-desktop-accessibility) — desktop a11y integration
