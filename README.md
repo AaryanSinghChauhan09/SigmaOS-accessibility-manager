@@ -35,4 +35,4 @@ cargo test
 
 ## See Also
 
-- [SigmaOS-desktop-accessibility](https://github.com/AaryanSinghChauhan09/SigmaOS-desktop-accessibility) — desktop a11y integration
+- [SigmaOS-desktop-accessibility](https://github.com/AaryanSinghChauhan09/SigmaOS-desktop-accessibility) — Desktop session helper for SigmaOS — Hyprland session doctor, config validation, wallpaper/theme management, lock/idle, session info (compositor itself is SigmaOS-wayland-compositor)
