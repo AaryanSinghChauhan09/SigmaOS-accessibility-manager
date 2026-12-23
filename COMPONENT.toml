@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "desktop"
-provides = ["screen-reader", "magnifier", "high-contrast", "tts", "keyboard-nav", "voice-control", "braille"]
-depends = []
 entrypoint = "sigmaos-accessibility-manager"
 
 [contract]
-provides = ["sigmaos-accessibility-manager"]
+provides = ["sigmaos-accessibility-manager", "screen-reader", "magnifier", "high-contrast", "tts", "keyboard-nav", "voice-control", "braille"]
 depends_on = []
 
 [maturity]
